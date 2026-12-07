@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use these records, please cite the conference paper."
+title: "LMMMO reported benchmark results"
+url: "https://github.com/12Linli/LMMMO1"
+authors:
+  - family-names: Lin
+    given-names: Liqiang
+  - family-names: Lin
+    given-names: Yu
+  - family-names: Kang
+    given-names: Yunyu
+  - family-names: Chen
+    given-names: Shuwu
+  - family-names: Liu
+    given-names: Xiaolong
+preferred-citation:
+  type: conference-paper
+  title: "An Adversarial Attack Method Based on Local Masking and Multi-stage Momentum Optimization"
+  authors:
+    - family-names: Lin
+      given-names: Liqiang
+    - family-names: Lin
+      given-names: Yu
+    - family-names: Kang
+      given-names: Yunyu
+    - family-names: Chen
+      given-names: Shuwu
+    - family-names: Liu
+      given-names: Xiaolong
+  collection-title: "Communications in Computer and Information Science"
+  conference:
+    name: "International Conference on Cloud and Network Computing (ICCNC 2025)"
+  doi: "10.1007/978-981-95-0129-8_24"
+  start: 329
+  end: 341
+  volume: 2539
+  year: 2026
