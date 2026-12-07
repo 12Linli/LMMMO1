@@ -1,18 +1,16 @@
 # LMMMO
 
-This repository accompanies the ICCNC 2025 paper *An Adversarial Attack Method Based on Local Masking and Multi-stage Momentum Optimization*. The paper evaluates image-classifier robustness on standard vision benchmarks and reports results for Local Masking and Multi-stage Momentum Optimization (LMMMO). [Paper and DOI](https://doi.org/10.1007/978-981-95-0129-8_24)
+This repository accompanies the ICCNC 2025 paper *An Adversarial Attack Method Based on Local Masking and Multi-stage Momentum Optimization*. [Paper and DOI](https://doi.org/10.1007/978-981-95-0129-8_24)
 
-## Check the reported ImageNet results
+## Check the paper's reported ImageNet results
 
-[`results/imagenet_lmmmo.csv`](results/imagenet_lmmmo.csv) records the LMMMO values for the six ImageNet classifiers listed in Tables 2 and 3 of the conference manuscript. ASR is recorded as a fraction. L2 and LPIPS use the paper's reported scales.
-
-Run the checker with Python 3 from the repository root. It uses only the standard library.
+[`results/imagenet_lmmmo.csv`](results/imagenet_lmmmo.csv) records the six ImageNet classifier rows for LMMMO from Tables 2 and 3. ASR is a fraction. L2 and LPIPS use the paper's scales. The manuscript describes a random sample of 100 ImageNet validation classes with 10 images per class and reports resizing to 299 × 299. The original sample IDs, seed, and exact checkpoint revisions remain unverified.
 
 ```sh
 python check_reported_metrics.py
 ```
 
-The checker recomputes the unweighted mean across the six reported rows and compares each value with the corresponding table average. The check runs entirely on the reported numbers.
+The checker recomputes the unweighted means from the reported rows using only the Python standard library.
 
 | Metric | Reported mean |
 | --- | ---: |
@@ -20,8 +18,33 @@ The checker recomputes the unweighted mean across the six reported rows and comp
 | L2 | 0.234 |
 | LPIPS | 0.342 |
 
+## ResNet-50 selective classification pilot
+
+The pilot starts with the pretrained ResNet-50 prediction on one image view. It compares acceptance based on the original confidence, review of every image, and review of images below a calibration threshold. Review adds two fixed diagonal crops, each covering 80% of the image width and height. The review score is the smaller of the original confidence and the mean probability the two crops assign to the original class. All three policies retain the same candidate class.
+
+The [pilot manifest](results/resnet50_imagenet_pilot_manifest.csv) records 256 classes sampled with seed `20261207` from the ILSVRC2012 validation set. Each class contributes one calibration image and a different test image. Labels were checked against the ILSVRC2012 devkit. We used the public TorchVision `ResNet50_Weights.IMAGENET1K_V1` checkpoint and its standard preprocessing. The pilot uses its own sample, checkpoint and preprocessing protocol. [TorchVision ResNet-50](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet50.html)
+
+Calibration sets a target coverage of 95% and a target staged review rate of 30%. The following test results use the frozen thresholds. The last column is a separate comparison that ranks test scores and accepts exactly 244 of 256 samples under each policy. It measures ranking quality at matched coverage. The calibrated cutoffs include exact ties. The matched comparison keeps manifest order within score ties. Risk is the percentage of accepted images classified incorrectly. Model views count images given to the model per sample, including crops.
+
+| Policy | Test coverage | Test risk | Extra review | Mean model views | Risk at matched coverage |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Confidence only | 98.05% | 19.12% | 0% | 1.00 | 44/244 (18.03%) |
+| Review every image | 98.44% | 18.65% | 100% | 3.00 | 44/244 (18.03%) |
+| Staged review | 98.44% | 18.65% | 22.27% | 1.45 | 43/244 (17.62%) |
+
+The matched-coverage difference is one image in a clean-image pilot. [Full pilot output](results/resnet50_imagenet_pilot.json)
+
+Install a compatible pair of PyTorch and TorchVision builds. Provide an ImageNet root containing `val/<WNID>/` with the original validation image filenames. CUDA is optional.
+
+```sh
+python evaluate_resnet50.py results/resnet50_imagenet_pilot_manifest.csv --image-root path/to/ILSVRC2012
+```
+
+For a custom CSV, use `path,class_index,split`, with zero-based TorchVision category indices and a split of `calibration` or `test`. Image paths can be absolute or relative to `--image-root`, which defaults to the manifest directory. See `--help` for the coverage, review rate and device options. [PyTorch installation](https://pytorch.org/get-started/locally/)
+
 ## Citation
 
 Liqiang Lin, Yu Lin, Yunyu Kang, Shuwu Chen, and Xiaolong Liu (2026). *An Adversarial Attack Method Based on Local Masking and Multi-stage Momentum Optimization*. In *Cloud and Network Computing* (ICCNC 2025), CCIS 2539, pp. 329–341. Springer. [DOI](https://doi.org/10.1007/978-981-95-0129-8_24)
 
 Machine-readable citation metadata is available in [`CITATION.cff`](CITATION.cff).
+

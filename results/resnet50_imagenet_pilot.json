@@ -1,0 +1,51 @@
+{
+  "environment": {
+    "weights": "ResNet50_Weights.IMAGENET1K_V1",
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER"
+  },
+  "calibration_samples": 256,
+  "test_samples": 256,
+  "matched_test_accepted": 244,
+  "matched_test_coverage": 0.953125,
+  "target_coverage": 0.95,
+  "target_review_fraction": 0.3,
+  "routing_cutoff": 0.629654049873352,
+  "policies": {
+    "confidence_only": {
+      "matched_test_risk": 0.18032786885245902,
+      "acceptance_cutoff": 0.21681910753250122,
+      "calibration_coverage": 0.953125,
+      "accepted": 251,
+      "errors_among_accepted": 48,
+      "coverage": 0.98046875,
+      "selective_risk": 0.19123505976095617,
+      "review_rate": 0,
+      "mean_views": 1
+    },
+    "always_review": {
+      "matched_test_risk": 0.18032786885245902,
+      "acceptance_cutoff": 0.0469854436814785,
+      "calibration_coverage": 0.953125,
+      "accepted": 252,
+      "errors_among_accepted": 47,
+      "coverage": 0.984375,
+      "selective_risk": 0.1865079365079365,
+      "review_rate": 1,
+      "mean_views": 3
+    },
+    "staged_review": {
+      "matched_test_risk": 0.1762295081967213,
+      "acceptance_cutoff": 0.049223143607378006,
+      "calibration_coverage": 0.953125,
+      "accepted": 252,
+      "errors_among_accepted": 47,
+      "coverage": 0.984375,
+      "selective_risk": 0.1865079365079365,
+      "review_rate": 0.22265625,
+      "mean_views": 1.4453125
+    }
+  }
+}
