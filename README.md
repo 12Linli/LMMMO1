@@ -2,7 +2,14 @@
 
 This repository accompanies the ICCNC 2025 paper *An Adversarial Attack Method Based on Local Masking and Multi-stage Momentum Optimization*. [Paper and DOI](https://doi.org/10.1007/978-981-95-0129-8_24)
 
-## Check the paper's reported ImageNet results
+It contains two separate things that should not be conflated:
+
+1. **Paper-reported results** — values transcribed from the paper's ImageNet tables (six classifiers), with an offline checker for the transcribed means.
+2. **A ResNet-50 selective-classification pilot** — a later, small experiment on clean (non-adversarial) images. It is not part of the paper and does not evaluate the LMMMO attack.
+
+See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) for protocols, caveats, and how to run each part, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before proposing changes.
+
+## Paper-reported ImageNet results (transcription check)
 
 [`results/imagenet_lmmmo.csv`](results/imagenet_lmmmo.csv) records the six ImageNet classifier rows for LMMMO from Tables 2 and 3. ASR is a fraction. L2 and LPIPS use the paper's scales. The manuscript describes a random sample of 100 ImageNet validation classes with 10 images per class and reports resizing to 299 × 299. The original sample IDs, seed, and exact checkpoint revisions remain unverified.
 
@@ -10,7 +17,7 @@ This repository accompanies the ICCNC 2025 paper *An Adversarial Attack Method B
 python check_reported_metrics.py
 ```
 
-The checker recomputes the unweighted means from the reported rows using only the Python standard library.
+The checker recomputes the unweighted means from the reported rows using only the Python standard library. It verifies the transcription only — it does not re-run the attack or the paper's experiments.
 
 | Metric | Reported mean |
 | --- | ---: |
@@ -18,9 +25,9 @@ The checker recomputes the unweighted means from the reported rows using only th
 | L2 | 0.234 |
 | LPIPS | 0.342 |
 
-## ResNet-50 selective classification pilot
+## ResNet-50 selective classification pilot (separate from the paper)
 
-The pilot starts with the pretrained ResNet-50 prediction on one image view. It compares acceptance based on the original confidence, review of every image, and review of images below a calibration threshold. Review adds two fixed diagonal crops, each covering 80% of the image width and height. The review score is the smaller of the original confidence and the mean probability the two crops assign to the original class. All three policies retain the same candidate class.
+This pilot is separate from the paper-reported results above: one ResNet-50, clean images, no adversarial examples. It starts with the pretrained ResNet-50 prediction on one image view. It compares acceptance based on the original confidence, review of every image, and review of images below a calibration threshold. Review adds two fixed diagonal crops, each covering 80% of the image width and height. The review score is the smaller of the original confidence and the mean probability the two crops assign to the original class. All three policies retain the same candidate class.
 
 The [pilot manifest](results/resnet50_imagenet_pilot_manifest.csv) records 256 classes sampled with seed `20261207` from the ILSVRC2012 validation set. Each class contributes one calibration image and a different test image. Labels were checked against the ILSVRC2012 devkit. We used the public TorchVision `ResNet50_Weights.IMAGENET1K_V1` checkpoint and its standard preprocessing. The pilot uses its own sample, checkpoint and preprocessing protocol. [TorchVision ResNet-50](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet50.html)
 
@@ -32,9 +39,9 @@ Calibration sets a target coverage of 95% and a target staged review rate of 30%
 | Review every image | 98.44% | 18.65% | 100% | 3.00 | 44/244 (18.03%) |
 | Staged review | 98.44% | 18.65% | 22.27% | 1.45 | 43/244 (17.62%) |
 
-The matched-coverage difference is one image in a clean-image pilot. [Full pilot output](results/resnet50_imagenet_pilot.json)
+Read the table with two caveats. First, test coverage overshot the calibration target: 98.05–98.44% actual versus 95% targeted, so the calibrated-coverage risk is not measured at 95% coverage. Second, the matched-coverage difference is one image — staged review 43/244 errors versus 44/244 for both other policies — which is not significant at this pilot size and is not evidence that staged review is better. [Full pilot output](results/resnet50_imagenet_pilot.json)
 
-Install a compatible pair of PyTorch and TorchVision builds. Provide an ImageNet root containing `val/<WNID>/` with the original validation image filenames. CUDA is optional.
+Install a compatible pair of PyTorch and TorchVision builds (unpinned in [`requirements.txt`](requirements.txt); the recorded run used torch `2.6.0+cu124` / torchvision `0.21.0+cu124`). Provide an ImageNet root containing `val/<WNID>/` with the original validation image filenames. CUDA is optional.
 
 ```sh
 python evaluate_resnet50.py results/resnet50_imagenet_pilot_manifest.csv --image-root path/to/ILSVRC2012

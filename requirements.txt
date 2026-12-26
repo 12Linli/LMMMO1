@@ -1,0 +1,12 @@
+# Dependencies for the ResNet-50 pilot (evaluate_resnet50.py) only.
+# check_reported_metrics.py and the unit tests use the Python standard
+# library and need none of these.
+#
+# Versions are intentionally unpinned: the correct PyTorch/TorchVision
+# build depends on your platform and CUDA version. Install a compatible
+# torch/torchvision pair (see https://pytorch.org/get-started/locally/).
+# The recorded pilot run used torch 2.6.0+cu124 and
+# torchvision 0.21.0+cu124; the Pillow version was not recorded.
+torch
+torchvision
+Pillow
