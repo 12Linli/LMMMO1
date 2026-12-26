@@ -1,5 +1,7 @@
 # LMMMO
 
+[![Verify Python checks](https://github.com/12Linli/LMMMO1/actions/workflows/verify.yml/badge.svg)](https://github.com/12Linli/LMMMO1/actions/workflows/verify.yml)
+
 This repository accompanies the ICCNC 2025 paper *An Adversarial Attack Method Based on Local Masking and Multi-stage Momentum Optimization*. [Paper and DOI](https://doi.org/10.1007/978-981-95-0129-8_24)
 
 It contains two separate things that should not be conflated:

@@ -1,0 +1,38 @@
+name: Bug report
+description: Report an error in the checker, pilot code, or transcribed results
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: >-
+        Which part is affected — the paper-reported transcription/checker, or
+        the separate ResNet-50 pilot? They must not be conflated (see
+        REPRODUCIBILITY.md).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect, and on what basis?
+      description: >-
+        For transcribed values, cite the paper table/row. For pilot results,
+        give the manifest, seed, checkpoint, and environment.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: >-
+        Exact commands and output, e.g. `python -B check_reported_metrics.py`
+        or `python -B -m unittest discover`. Do not attach dataset images or
+        model weights.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Python version, and torch/torchvision versions if pilot-related.
