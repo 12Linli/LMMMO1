@@ -53,7 +53,7 @@ For a custom CSV, use `path,class_index,split`, with zero-based TorchVision cate
 
 ## Citation
 
-Liqiang Lin, Yu Lin, Yunyu Kang, Shuwu Chen, and Xiaolong Liu (2026). *An Adversarial Attack Method Based on Local Masking and Multi-stage Momentum Optimization*. In *Cloud and Network Computing* (ICCNC 2025), CCIS 2539, pp. 329–341. Springer. [DOI](https://doi.org/10.1007/978-981-95-0129-8_24)
+OYOLO, Yu Lin, Yunyu Kang, Shuwu Chen, and Xiaolong Liu (2026). *An Adversarial Attack Method Based on Local Masking and Multi-stage Momentum Optimization*. In *Cloud and Network Computing* (ICCNC 2025), CCIS 2539, pp. 329–341. Springer. [DOI](https://doi.org/10.1007/978-981-95-0129-8_24)
 
 Machine-readable citation metadata is available in [`CITATION.cff`](CITATION.cff).
 

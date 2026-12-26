@@ -3,8 +3,7 @@ message: "If you use these records, please cite the conference paper."
 title: "LMMMO reported benchmark results"
 url: "https://github.com/12Linli/LMMMO1"
 authors:
-  - family-names: Lin
-    given-names: Liqiang
+  - name: OYOLO
   - family-names: Lin
     given-names: Yu
   - family-names: Kang
@@ -17,8 +16,7 @@ preferred-citation:
   type: conference-paper
   title: "An Adversarial Attack Method Based on Local Masking and Multi-stage Momentum Optimization"
   authors:
-    - family-names: Lin
-      given-names: Liqiang
+    - name: OYOLO
     - family-names: Lin
       given-names: Yu
     - family-names: Kang
