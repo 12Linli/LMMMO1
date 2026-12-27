@@ -1,5 +1,6 @@
 # Dependencies for the ResNet-50 pilot (evaluate_resnet50.py) only.
-# check_reported_metrics.py and the unit tests use the Python standard
+# check_reported_metrics.py, check_pilot_results.py, and the unit
+# tests use the Python standard
 # library and need none of these.
 #
 # Versions are intentionally unpinned: the correct PyTorch/TorchVision

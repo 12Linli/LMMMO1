@@ -118,6 +118,12 @@ Caveats that are part of the result, not footnotes to ignore:
   among the accepted 244 versus 44 for both other policies — a single
   image. That is well within noise for a pilot of this size and should
   not be read as evidence that staged review is better.
+- **Two acceptance counts, two questions.** At the frozen calibration
+  thresholds the policies accept 251, 252, and 252 of 256 test images.
+  The matched-coverage column instead accepts exactly 244 under each
+  policy by rank. The aggregate JSON holds only totals, so per-image
+  paired outcomes cannot be reconstructed from it; no paired test,
+  interval, or significance claim is made.
 - **Clean images only.** The pilot says nothing about adversarial
   robustness and does not evaluate LMMMO or any other attack.
 - Risk is the percentage of accepted images classified incorrectly;
@@ -126,12 +132,22 @@ Caveats that are part of the result, not footnotes to ignore:
 
 ## Offline checks
 
-Both checks run offline with the Python standard library only (the unit
-tests use a fake scorer; no model weights or images are downloaded):
+All checks run offline with the Python standard library only (the unit
+tests use a fake scorer and temporary fixtures; no model weights or
+images are downloaded, and no GPU or external API is needed):
 
 ```sh
 python -B check_reported_metrics.py
+python -B check_pilot_results.py
 python -B -m unittest discover
 ```
 
-The same two commands run in CI (`.github/workflows/verify.yml`).
+`check_pilot_results.py` validates the recorded pilot JSON against the
+committed manifest: calibration/test counts, duplicate paths, label
+range, split independence, and the formulas
+`coverage = accepted / test_samples`,
+`selective_risk = errors_among_accepted / accepted`, and
+`mean_views = 1 + 2 * review_rate` (review adds two crops). It checks
+internal consistency only; it does not re-run the pilot.
+
+The same commands run in CI (`.github/workflows/verify.yml`).

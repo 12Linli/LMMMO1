@@ -8,6 +8,26 @@ has been tagged yet; entries below are dated by when they landed on `main`.
 
 ### Added
 
+- `check_pilot_results.py`: standard-library-only integrity check of the
+  recorded pilot JSON against the manifest (split counts, duplicate
+  paths, label range, split independence, coverage / selective-risk /
+  mean-views formulas), with temporary-fixture tests; wired into the
+  existing `verify.yml` workflow.
+- `LICENSE` (MIT, copyright OYOLO) covering the code only; the paper,
+  images, and model weights are not licensed under it.
+
+### Changed
+
+- `CITATION.cff` no longer lists a `preferred-citation` author block;
+  the DOI (https://doi.org/10.1007/978-981-95-0129-8_24) is the citation
+  entry point for the conference paper.
+- README/REPRODUCIBILITY now state both acceptance counts explicitly:
+  251/252/252 accepted at the frozen calibration thresholds versus
+  44/44/43 errors among the fixed 244 at matched coverage (a one-image
+  difference, not evidence of superiority).
+
+### Added (earlier, unreleased)
+
 - Issue templates (bug report, feature request) and a pull request template.
 - CI status badge in `README.md` for the existing `verify.yml` workflow.
 - This changelog, in preparation for a first tagged release.

@@ -43,6 +43,16 @@ Calibration sets a target coverage of 95% and a target staged review rate of 30%
 
 Read the table with two caveats. First, test coverage overshot the calibration target: 98.05–98.44% actual versus 95% targeted, so the calibrated-coverage risk is not measured at 95% coverage. Second, the matched-coverage difference is one image — staged review 43/244 errors versus 44/244 for both other policies — which is not significant at this pilot size and is not evidence that staged review is better. [Full pilot output](results/resnet50_imagenet_pilot.json)
 
+Two different acceptance counts appear above and should not be mixed up. At the frozen calibration thresholds, the policies accept 251, 252, and 252 of the 256 test images. The matched-coverage column instead ranks each policy's test scores and accepts exactly 244 under each, with 44, 44, and 43 errors — a one-image difference that does not support a claim that any policy is better. The aggregate JSON records only these totals; it cannot reconstruct per-image paired outcomes, so no paired test or interval is reported.
+
+The recorded pilot output can be checked against the manifest offline, with the Python standard library only (no GPU, images, weights, or downloads):
+
+```sh
+python check_pilot_results.py
+```
+
+It verifies the calibration/test counts, duplicate paths, label range, split independence, and the coverage, selective-risk, and mean-views formulas. It does not re-run the model.
+
 Install a compatible pair of PyTorch and TorchVision builds (unpinned in [`requirements.txt`](requirements.txt); the recorded run used torch `2.6.0+cu124` / torchvision `0.21.0+cu124`). Provide an ImageNet root containing `val/<WNID>/` with the original validation image filenames. CUDA is optional.
 
 ```sh
@@ -57,3 +67,6 @@ OYOLO, Yu Lin, Yunyu Kang, Shuwu Chen, and Xiaolong Liu (2026). *An Adversarial 
 
 Machine-readable citation metadata is available in [`CITATION.cff`](CITATION.cff).
 
+## License
+
+The code in this repository is available under the [MIT License](LICENSE), copyright OYOLO. That license covers the code only: it does not license the conference paper, any images (including the ImageNet images referenced by the pilot manifest), or any model weights, which remain under their respective owners' terms.

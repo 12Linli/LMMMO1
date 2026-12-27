@@ -22,20 +22,22 @@ not show before proposing changes.
 - **Do not commit datasets or model weights.** ImageNet images and
   checkpoints stay out of the repository; reference them by manifest,
   filename, and public checkpoint name.
-- This repository does not currently include a license file. Please do not
-  add or change licensing terms in a pull request; raise it in an issue
-  first.
+- The code is MIT-licensed (see `LICENSE`, copyright OYOLO). That
+  license covers code only — not the paper, images, or model weights.
+  Please do not change licensing terms in a pull request; raise it in an
+  issue first.
 
 ## Running the checks
 
-Both checks are offline and use only the Python standard library:
+All checks are offline and use only the Python standard library:
 
 ```sh
 python -B check_reported_metrics.py
+python -B check_pilot_results.py
 python -B -m unittest discover
 ```
 
-Please make sure both pass before opening a pull request. The pilot itself
+Please make sure all pass before opening a pull request. The pilot itself
 needs PyTorch/TorchVision/Pillow (see `requirements.txt`) and your own
 ILSVRC2012 copy; it is not run in CI.
 
