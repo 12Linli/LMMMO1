@@ -18,3 +18,4 @@ jobs:
           python-version: "3.11"
       - run: python -B check_reported_metrics.py
       - run: python -B -m unittest discover
+      - run: python -B check_pilot_results.py
